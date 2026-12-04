@@ -1,4 +1,4 @@
-/* kyrie-tomos 0.1.0 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
+/* kyrie-tomos 0.2.7 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
 
 :root {
   color-scheme: light;
@@ -359,7 +359,56 @@ img { max-width: 100%; height: auto; }
   margin: 0.65rem 0 0;
 }
 
-/* 記事本文：明朝体・広めの行送り。見出しはこれまでどおりゴシック体 */
+/* ---- 本文フォント切り替え（CSSのみ。ラジオボタン＋兄弟セレクタ） ---- */
+.font-radio {
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 1px;
+}
+.font-switch {
+  border: 1px solid var(--k-border);
+  border-radius: 999px;
+  display: flex;
+  margin: 0 auto 1.6rem;
+  overflow: hidden;
+  width: fit-content;
+}
+.font-switch-opt {
+  color: var(--k-muted);
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1;
+  padding: 0.6rem 1.1rem;
+  text-align: center;
+  user-select: none;
+  white-space: nowrap;
+}
+.font-switch-opt + .font-switch-opt { border-left: 1px solid var(--k-border); }
+.font-switch-opt:hover { color: var(--k-accent); }
+.font-switch-opt--mincho { font-family: var(--k-serif); }
+.font-switch-opt--gothic { font-family: "Zen Kaku Gothic New", var(--k-sans); }
+.font-switch-opt--ud { font-family: "BIZ UDPGothic", var(--k-sans); }
+
+#font-mincho:checked ~ .font-switch .font-switch-opt--mincho,
+#font-gothic:checked ~ .font-switch .font-switch-opt--gothic,
+#font-ud:checked ~ .font-switch .font-switch-opt--ud {
+  background: var(--k-accent);
+  color: #fff;
+  cursor: default;
+}
+#font-mincho:focus-visible ~ .font-switch .font-switch-opt--mincho,
+#font-gothic:focus-visible ~ .font-switch .font-switch-opt--gothic,
+#font-ud:focus-visible ~ .font-switch .font-switch-opt--ud {
+  outline: 3px solid rgb(42 92 170 / 45%);
+  outline-offset: -3px;
+}
+
+#font-gothic:checked ~ .page-content { font-family: "Zen Kaku Gothic New", var(--k-sans); }
+#font-ud:checked ~ .page-content { font-family: "BIZ UDPGothic", var(--k-sans); }
+
+/* 記事本文：明朝体（初期値）・広めの行送り。見出しはこれまでどおりゴシック体 */
 .page-content {
   font-family: var(--k-serif);
   font-size: var(--k-body-size);
