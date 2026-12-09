@@ -1,4 +1,4 @@
-/* kyrie-tomos 0.2.7 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
+/* kyrie-tomos 0.2.10 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
 
 :root {
   color-scheme: light;
@@ -357,6 +357,41 @@ img { max-width: 100%; height: auto; }
   font-size: 0.82rem;
   gap: 0.35rem 0.8rem;
   margin: 0.65rem 0 0;
+}
+
+/* ---- リンクカード（[card: タイトル](URL) を link-card.js が変換） ---- */
+.linkcard {
+  align-items: stretch;
+  background: var(--k-soft-bg);
+  border: 1px solid var(--k-border);
+  border-radius: 10px;
+  color: var(--k-text);
+  display: flex;
+  line-height: 1.5;
+  margin: 0 0 var(--k-para-gap);
+  overflow: hidden;
+  text-decoration: none;
+}
+.linkcard:hover { border-color: var(--k-accent); color: var(--k-text); }
+/* ファビコン欄：カードの縦幅と同じ横幅の正方形（左端） */
+.linkcard-iconbox {
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  background: var(--k-tag-bg);
+  border-right: 1px solid var(--k-border-soft);
+  display: flex;
+  flex: none;
+  justify-content: center;
+}
+.linkcard .linkcard-icon { border-radius: 0; display: block; height: 55%; margin: 0; object-fit: contain; width: 55%; }
+.linkcard-body { display: flex; flex-direction: column; gap: 0.1rem; justify-content: center; min-width: 0; padding: 0.8rem 1rem; }
+.linkcard-title { font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.linkcard-url {
+  color: var(--k-muted);
+  font-size: 0.74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ---- 本文フォント切り替え（CSSのみ。ラジオボタン＋兄弟セレクタ） ---- */
@@ -781,4 +816,9 @@ hr { border: 0; border-top: 1px solid var(--k-border); margin: 2rem 0; }
   .folder-pagination { grid-template-columns: 1fr 1fr; }
   .folder-pagination-pages { grid-column: 1 / -1; grid-row: 1; }
   .theme-toggle-btn { height: 48px; width: 48px; }
+}
+
+/* 引用ブロック末尾の余白を消す */
+.page-content blockquote > :last-child {
+  margin-bottom: 0;
 }
