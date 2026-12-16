@@ -1,4 +1,4 @@
-/* kyrie-tomos 0.2.10 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
+/* kyrie-tomos 0.2.12 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
 
 :root {
   color-scheme: light;
@@ -552,23 +552,29 @@ hr { border: 0; border-top: 1px solid var(--k-border); margin: 2rem 0; }
 .tag-index li { align-items: center; display: inline-flex; gap: 0.45rem; margin: 0 0.45rem 0.55rem 0; }
 .tag-count { color: var(--k-muted); font-family: var(--k-mono); font-size: 0.78rem; margin-left: 0.3rem; }
 
-/* ---- 記事下の「♡ & message」ボタン（タグ一覧と区切り線の直前） ---- */
-.page-support { margin: 2.4rem 0 0; text-align: center; }
-.support-btn {
-  background: var(--k-surface);
-  border: 1px solid var(--k-accent);
-  border-radius: 999px;
-  color: var(--k-accent);
-  display: inline-block;
-  font-size: 0.95rem;
-  line-height: 1.4;
-  padding: 0.55rem 1.6rem;
-  text-decoration: none;
+/* ---- 記事下の共有ボタン（URLコピー・Bluesky・手紙。タグ一覧と区切り線の直前） ---- */
+.k-tools { align-items: center; display: flex; gap: 6px; justify-content: flex-end; margin: 2.4rem 0 0; }
+.k-tool {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--k-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  width: 44px;
 }
-.support-btn:hover { background: var(--k-accent); color: #fff; }
-.page-support + .page-tags { margin-top: 1.6rem; }
+.k-tool:hover, .k-tool:focus-visible { color: var(--k-accent); }
+.k-tool svg { height: 24px; width: 24px; }
+.k-tool-ico-check, .k-tool-copy.is-copied .k-tool-ico-link { display: none; }
+.k-tool-copy.is-copied .k-tool-ico-check { display: block; }
+.k-tool-note { color: var(--k-muted); font-size: 0.75rem; }
+.k-tools + .page-tags { margin-top: 1.6rem; }
 /* フォルダの一覧ページ（記事一覧を含むページ）には出さない */
-.page-card:has(.folder-page-list) .page-support { display: none; }
+.page-card:has(.folder-page-list) .k-tools { display: none; }
 
 /* ---- Home widgets ---- */
 .home-widget { border-top: 1px solid var(--k-accent); margin-top: 1.5rem; }
