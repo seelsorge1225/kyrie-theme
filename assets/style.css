@@ -1,4 +1,4 @@
-/* kyrie-tomos 0.2.12 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
+/* kyrie-tomos 0.2.15 — 配色・フォントは前のテーマ（--note-*）と同じ値 */
 
 :root {
   color-scheme: light;
@@ -11,6 +11,7 @@
   --k-accent: #2a5caa;
   --k-accent-hover: #1f477f;
   --k-soft-bg: #f8fafc;
+  --k-quote-bg: #fbf4df;
   --k-code-bg: #eceff1;
   --k-code-text: #263238;
   --k-table-head: #f1f4f7;
@@ -71,6 +72,7 @@ img { max-width: 100%; height: auto; }
   --k-accent: #6fa4e8;
   --k-accent-hover: #8fb9ee;
   --k-soft-bg: #262b31;
+  --k-quote-bg: #262b31;
   --k-code-bg: #2b3036;
   --k-code-text: #dbe2e8;
   --k-table-head: #2a2f35;
@@ -95,6 +97,7 @@ img { max-width: 100%; height: auto; }
     --k-accent: #6fa4e8;
     --k-accent-hover: #8fb9ee;
     --k-soft-bg: #262b31;
+    --k-quote-bg: #262b31;
     --k-code-bg: #2b3036;
     --k-code-text: #dbe2e8;
     --k-table-head: #2a2f35;
@@ -116,6 +119,7 @@ img { max-width: 100%; height: auto; }
     --k-accent: #2a5caa;
     --k-accent-hover: #1f477f;
     --k-soft-bg: #f8fafc;
+    --k-quote-bg: #fbf4df;
     --k-code-bg: #eceff1;
     --k-code-text: #263238;
     --k-table-head: #f1f4f7;
@@ -465,7 +469,7 @@ img { max-width: 100%; height: auto; }
 .page-content li { margin: 0.28rem 0; }
 .page-content li::marker { color: var(--k-accent); }
 .page-content blockquote {
-  background: var(--k-soft-bg);
+  background: var(--k-quote-bg);
   border-left: 3px solid var(--k-accent);
   margin-left: 0; margin-right: 0;
   padding: 0.9rem 1rem;

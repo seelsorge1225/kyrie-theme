@@ -35,9 +35,14 @@
     return canonical && canonical.href ? canonical.href : location.href.split("#")[0];
   }
 
+  function heading() {
+    var t = document.querySelector(".page-title");
+    return t ? t.textContent.trim() : document.title;
+  }
+
   var title = document.querySelector(".page-title");
   bsky.href = "https://bsky.app/intent/compose?text=" +
-    encodeURIComponent((title ? title.textContent.trim() : document.title) + "\n" + pageUrl());
+    encodeURIComponent(heading() + "｜峰\n" + pageUrl());
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -57,7 +62,7 @@
   var timer;
   copy.addEventListener("click", function () {
     clearTimeout(timer);
-    copyText(pageUrl()).then(function () {
+    copyText(heading() + "｜峰\n" + pageUrl()).then(function () {
       copy.classList.add("is-copied");
       status.textContent = "コピーしました";
     }, function () {
